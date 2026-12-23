@@ -20,6 +20,7 @@ if (imgBox) {
 window.addEventListener('load', () => {
     const preloader   = document.getElementById('preloader');
     const preloaderText = document.getElementById('preloader-text');
+    if (!preloader || !preloaderText) return;
     const loaderRing  = preloader.querySelector('.loader-ring');
     const fullText    = "Damodar Dhakal";
     let index = 1;
@@ -410,11 +411,13 @@ if ('ontouchstart' in window) trailDots.forEach(d => d.style.display = 'none');
 // ============================================
 // TYPED.JS
 // ============================================
-var typed = new Typed(".text", {
-    strings: ["Banker","Coder","Web Developer","Android App Developer","AI Enthusiast","Entrepreneur"],
-    typeSpeed: 70, backSpeed: 50, backDelay: 1500,
-    loop: true, smartBackspace: true
-});
+if (typeof Typed !== 'undefined' && document.querySelector(".text")) {
+    var typed = new Typed(".text", {
+        strings: ["Banker","Coder","Web Developer","Android App Developer","AI Enthusiast","Entrepreneur"],
+        typeSpeed: 70, backSpeed: 50, backDelay: 1500,
+        loop: true, smartBackspace: true
+    });
+}
 
 // ============================================
 // MOBILE MENU
@@ -445,8 +448,10 @@ const header      = document.querySelector('.header');
 const scrollTopBtn= document.getElementById('scroll-top');
 
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) header.classList.add('sticky');
-    else                       header.classList.remove('sticky');
+    if (header) {
+        if (window.scrollY > 100) header.classList.add('sticky');
+        else                       header.classList.remove('sticky');
+    }
 
     if (scrollTopBtn) {
         if (window.scrollY > 500) scrollTopBtn.classList.add('active');
@@ -493,9 +498,16 @@ function updateActiveNav() {
 // ============================================
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-        e.preventDefault();
-        const t = document.querySelector(a.getAttribute('href'));
-        if (t) window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' });
+        const href = a.getAttribute('href');
+        if (!href || href === '#' || href.length < 2) {
+            e.preventDefault();
+            return;
+        }
+        const t = document.querySelector(href);
+        if (t) {
+            e.preventDefault();
+            window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' });
+        }
     });
 });
 

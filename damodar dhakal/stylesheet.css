@@ -317,7 +317,7 @@ body {
     font-family: 'Playfair Display', serif;
     font-size: 58px; font-weight: 900;
     margin: -3px 0;
-    opacity: 0; animation: slideRight 1s ease forwards; animation-delay: 1s;
+    opacity: 0;
     background: linear-gradient(135deg, #fff 0%, var(--cyan) 35%, var(--magenta) 65%, var(--gold) 100%);
     background-size: 300% 300%;
     -webkit-background-clip: text;
@@ -341,6 +341,12 @@ body {
 /* Profile image */
 .home-img { position: relative; z-index: 1; }
 
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
 .img-box {
     width: 330px; height: 330px;
     border-radius: 50%;
@@ -348,6 +354,7 @@ body {
     overflow: hidden; position: relative;
     padding: 5px;
     background: conic-gradient(
+        from var(--angle),
         var(--cyan) 0deg,
         var(--magenta) 60deg,
         var(--gold) 120deg,

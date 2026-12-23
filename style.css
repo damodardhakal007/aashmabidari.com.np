@@ -80,29 +80,6 @@ section {
     display: none;
 }
 
-.portal-login-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.8rem 1.8rem;
-    background: var(--bg-color);
-    color: var(--main-color);
-    font-size: 1.6rem;
-    font-weight: 600;
-    border-radius: 3rem;
-    transition: all 0.3s ease;
-}
-
-.portal-login-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
-    background: var(--snd-bg-color);
-}
-
-.portal-login-btn i {
-    font-size: 1.8rem;
-}
-
 /* Home Section */
 
 .home {
@@ -181,7 +158,7 @@ span {
 }
 
 .social-media a:hover {
-    transform: scale(1.2)translateY(-10px);
+    transform: scale(1.2) translateY(-10px);
     background-color: var(--main-color);
     color: var(--bg-color);
     box-shadow: 0 0 25px var(--main-color);
@@ -215,7 +192,6 @@ span {
 }
 
 .about-img img {
-    width: 25vw;
     width: 25vw;
     border: 2px solid var(--main-color);
     border-radius: 50%;
@@ -253,61 +229,6 @@ span {
 .about-content p {
     font-size: 1.6rem;
     margin: 2rem 0 3rem;
-}
-
-/* Kavresthali Section */
-
-.kavresthali {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    background: var(--bg-color);
-}
-
-.kavresthali-content {
-    padding: 0 4rem;
-    flex: 1;
-}
-
-.kavresthali-content h2 {
-    text-align: left;
-    line-height: 1.2;
-    font-size: 5rem;
-    margin-bottom: 1.5rem;
-}
-
-.kavresthali-content h3 {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    color: var(--main-color);
-}
-
-.kavresthali-content p {
-    font-size: 1.6rem;
-    margin: 1.5rem 0 3rem;
-    line-height: 1.8;
-    color: var(--text-color);
-}
-
-.kavresthali-img {
-    flex: 1;
-    text-align: center;
-}
-
-.kavresthali-img img {
-    width: 100%;
-    max-width: 35rem;
-    border: 3px solid var(--main-color);
-    border-radius: 1.5rem;
-    box-shadow: 0 0 25px var(--main-color);
-    cursor: pointer;
-    transition: 0.4s ease-in-out;
-}
-
-.kavresthali-img img:hover {
-    box-shadow: 0 0 25px var(--main-color), 0 0 35px var(--main-color), 0 0 55px var(--main-color);
-    transform: scale(1.05);
 }
 
 /* Services Section */
@@ -517,6 +438,41 @@ span {
     object-fit: cover;
     display: block;
 }
+/* ******************Terms Page********************* */
+
+.terms-container {
+    max-width: 80rem;
+    margin: 12rem auto 4rem;
+    padding: 2rem 3rem;
+    font-size: 1.6rem;
+    line-height: 1.7;
+}
+
+.terms-container h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--main-color);
+}
+
+.terms-container h2 {
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+}
+
+.terms-container h3 {
+    font-size: 2rem;
+    margin: 2.4rem 0 0.8rem;
+}
+
+.terms-container p {
+    margin-bottom: 1.2rem;
+}
+
+.terms-container a {
+    color: var(--main-color);
+    text-decoration: underline;
+}
+
 /* ******************Footer Section********************* */
 
 .footer {
@@ -548,7 +504,7 @@ span {
 }
 
 .footer .social a:hover {
-    transform: scale(1.2)translateY(-10px);
+    transform: scale(1.2) translateY(-10px);
     background-color: var(--main-color);
     color: var(--bg-color);
     box-shadow: 0 0 25px var(--main-color);
@@ -577,7 +533,7 @@ span {
         padding: 10rem 3%;
     }
     .services {
-        padding: 7rem
+        padding: 7rem;
     }
     .testimonials .wrapper {
         grid-template-columns: repeat(1, 1fr);
@@ -590,15 +546,9 @@ span {
     }
 }
 
-@media (max-width:786px) {
+@media (max-width:768px) {
     #menu-icon {
         display: block;
-    }
-    .portal-login-btn {
-        padding: 0.6rem 1.2rem;
-        font-size: 1.4rem;
-        position: absolute;
-        right: 6rem;
     }
     .navbar {
         position: absolute;
@@ -663,10 +613,5 @@ span {
 @media (max-width:450px) {
     html {
         font-size: 50%;
-    }
-    .portal-login-btn {
-        padding: 0.5rem 1rem;
-        font-size: 1.2rem;
-        right: 5rem !important;
     }
 }
